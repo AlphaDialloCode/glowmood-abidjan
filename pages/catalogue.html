@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catalogue Glowmood Abidjan — Smartphones Apple, Samsung, Google Pixel et accessoires aux meilleurs prix.">
+    <title>Catalogue — Glowmood Abidjan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/catalogue.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/dark-mode.css">
+</head>
+<body>
+<div class="page-wrapper">
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="../index.html" class="header-logo">
+                <img src="../assets/images/logo.png" alt="Glowmood" onerror="this.style.display='none'">
+                <span class="header-logo-text">Glow<span>mood</span></span>
+            </a>
+            <div class="header-search" id="headerSearch">
+                <div class="header-search-form">
+                    <input type="text" class="header-search-input" id="searchInput" placeholder="Rechercher un produit..." autocomplete="off">
+                    <button class="header-search-btn" id="searchBtn" aria-label="Rechercher">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                </div>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <div class="header-actions">
+                <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Theme">
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <a href="wishlist.html" class="header-action-btn" aria-label="Favoris">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="badge-count hidden" id="wishlistCount">0</span>
+                </a>
+                <a href="panier.html" class="header-action-btn" aria-label="Panier">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="badge-count hidden" id="cartCount">0</span>
+                </a>
+                <div class="relative">
+                    <button class="header-user-btn" id="userBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <span class="user-btn-text">Connexion</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header" id="userDropdownHeader" style="display:none;">
+                            <div class="user-dropdown-name" id="userDropdownName"></div>
+                            <div class="user-dropdown-email" id="userDropdownEmail"></div>
+                        </div>
+                        <a href="mon-compte.html" class="user-dropdown-link" id="linkMonCompte" style="display:none;">Mon Compte</a>
+                        <a href="connexion.html" class="user-dropdown-link" id="linkConnexion">Se Connecter</a>
+                        <a href="inscription.html" class="user-dropdown-link" id="linkInscription">Creer un Compte</a>
+                        <a href="#" class="user-dropdown-link logout" id="linkDeconnexion" style="display:none;" onclick="deconnexion()">Deconnexion</a>
+                    </div>
+                </div>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <!-- NAV CATEGORIES -->
+    <nav class="nav-categories" id="navCategories">
+        <div class="nav-categories-inner">
+            <a href="catalogue.html" class="nav-cat-link active"><span class="cat-icon">🏠</span> Tous</a>
+            <a href="catalogue.html?cat=smartphones" class="nav-cat-link"><span class="cat-icon">📱</span> Smartphones</a>
+            <a href="catalogue.html?cat=coques" class="nav-cat-link"><span class="cat-icon">🛡️</span> Coques</a>
+            <a href="catalogue.html?cat=chargeurs" class="nav-cat-link"><span class="cat-icon">🔌</span> Chargeurs</a>
+            <a href="catalogue.html?cat=ecouteurs" class="nav-cat-link"><span class="cat-icon">🎧</span> Ecouteurs</a>
+            <a href="catalogue.html?cat=montres" class="nav-cat-link"><span class="cat-icon">⌚</span> Montres</a>
+            <a href="catalogue.html?cat=supports" class="nav-cat-link"><span class="cat-icon">📐</span> Supports</a>
+            <a href="catalogue.html?cat=batteries" class="nav-cat-link"><span class="cat-icon">🔋</span> Batteries</a>
+        </div>
+    </nav>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content" style="padding-top: 140px;">
+        <section class="section">
+            <div class="container">
+
+                <h1 class="section-title" style="text-align:left;">Catalogue</h1>
+                <p class="section-subtitle" style="text-align:left;">Tous nos smartphones et accessoires</p>
+
+                <!-- Filtres actifs -->
+                <div class="active-filters" id="activeFilters"></div>
+
+                <!-- Topbar -->
+                <div class="catalogue-topbar">
+                    <div id="resultsCount" class="catalogue-results-count"></div>
+                    <div class="catalogue-topbar-actions">
+                        <button class="mobile-filter-btn" id="mobileFilterBtn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                            Filtres
+                        </button>
+                        <div class="catalogue-sort">
+                            <label for="sortSelect">Trier par :</label>
+                            <select id="sortSelect">
+                                <option value="defaut">Par defaut</option>
+                                <option value="prix-asc">Prix croissant</option>
+                                <option value="prix-desc">Prix decroissant</option>
+                                <option value="nom-asc">Nom A-Z</option>
+                                <option value="nom-desc">Nom Z-A</option>
+                                <option value="nouveau">Nouveautes</option>
+                                <option value="promo">Promotions</option>
+                            </select>
+                        </div>
+                        <div class="catalogue-view-toggle">
+                            <button class="view-btn active" id="gridViewBtn" aria-label="Vue grille">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                            </button>
+                            <button class="view-btn" id="listViewBtn" aria-label="Vue liste">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layout Catalogue -->
+                <div class="catalogue-layout">
+
+                    <!-- Overlay mobile -->
+                    <div class="filter-overlay" id="filterOverlay"></div>
+
+                    <!-- Sidebar Filtres -->
+                    <aside class="catalogue-sidebar" id="catalogueSidebar">
+                        <div class="sidebar-title">
+                            Filtres
+                            <button class="sidebar-reset" id="resetFilters">Tout effacer</button>
+                        </div>
+
+                        <!-- Filtre Categorie -->
+                        <div class="filter-group">
+                            <h4 class="filter-group-title">Categorie</h4>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" class="filter-cat" value="smartphones"> Smartphones
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" class="filter-cat" value="coques"> Coques et Etuis
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" class="filter-cat" value="chargeurs"> Chargeurs et Cables
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" class="filter-cat" value="ecouteurs"> Ecouteurs et Casques
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" class="filter-cat" value="montres"> Montres Connectees
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" class="filter-cat" value="supports"> Supports et Trepieds
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" class="filter-cat" value="batteries"> Batteries Externes
+                            </label>
+                        </div>
+
+                        <!-- Filtre Marque -->
+                        <div class="filter-group">
+                            <h4 class="filter-group-title">Marque</h4>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" class="filter-marque" value="apple"> Apple
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" class="filter-marque" value="samsung"> Samsung
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" class="filter-marque" value="google"> Google
+                            </label>
+                        </div>
+
+                        <!-- Filtre Prix -->
+                        <div class="filter-group">
+                            <h4 class="filter-group-title">Prix (FCFA)</h4>
+                            <div class="price-inputs">
+                                <input type="number" class="price-input" id="prixMin" placeholder="Min">
+                                <span class="price-separator">—</span>
+                                <input type="number" class="price-input" id="prixMax" placeholder="Max">
+                            </div>
+                            <button class="btn btn-primary btn-sm filter-apply-btn" id="applyPrice">Appliquer</button>
+                        </div>
+
+                        <!-- Filtre Etat -->
+                        <div class="filter-group">
+                            <h4 class="filter-group-title">Etat</h4>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" id="filterPromo"> En promotion
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" id="filterNouveau"> Nouveaute
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" id="filterEnStock"> En stock
+                            </label>
+                        </div>
+                    </aside>
+
+                    <!-- Grille Produits -->
+                    <div>
+                        <div class="catalogue-products" id="catalogueProducts">
+                            <!-- Genere par JS -->
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2025 <a href="../index.html">Glowmood Abidjan</a>. Tous droits reserves.</p>
+            <div class="footer-bottom-links">
+                <a href="mentions-legales.html" class="footer-bottom-link">Mentions Legales</a>
+                <a href="politique-confidentialite.html" class="footer-bottom-link">Confidentialite</a>
+                <a href="cgv.html" class="footer-bottom-link">CGV</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/2250700000000?text=Bonjour%20Glowmood%20!" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="whatsapp-tooltip">Discuter sur WhatsApp</span>
+    </a>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="../js/data.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/dark-mode.js"></script>
+<script src="../js/catalogue.js"></script>
+</body>
+</html>

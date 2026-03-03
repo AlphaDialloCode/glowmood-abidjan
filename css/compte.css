@@ -1,0 +1,100 @@
+/* ============================================
+   GLOWMOOD ABIDJAN — Mon Compte
+   ============================================ */
+
+.account-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+}
+
+.account-sidebar {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+}
+
+.account-sidebar-header {
+    padding: var(--space-lg);
+    background-color: var(--primary);
+    color: var(--text-white);
+    text-align: center;
+}
+
+.account-sidebar-name {
+    font-family: var(--font-heading);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
+}
+
+.account-sidebar-email {
+    font-size: var(--fs-xs);
+    opacity: 0.8;
+}
+
+.account-nav { padding: var(--space-sm) 0; }
+
+.account-nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.account-nav-link:hover { background-color: var(--bg-secondary); color: var(--text-primary); }
+.account-nav-link.active { background-color: var(--primary-ultra-light); color: var(--primary); font-weight: var(--fw-semibold); border-right: 3px solid var(--primary); }
+.account-nav-link.logout { color: var(--danger); }
+
+.account-content {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: var(--space-xl);
+}
+
+.account-content-title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-lg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--space-md);
+}
+
+.order-info { flex: 1; }
+.order-number { font-weight: var(--fw-bold); color: var(--primary); font-size: var(--fs-sm); }
+.order-date { font-size: var(--fs-xs); color: var(--text-muted); }
+.order-total { font-weight: var(--fw-bold); font-size: var(--fs-base); }
+
+.order-status {
+    padding: 4px 12px;
+    border-radius: var(--border-radius-xl);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+}
+
+.order-status.pending { background-color: rgba(255,193,7,0.1); color: var(--warning); }
+.order-status.shipped { background-color: rgba(13,110,253,0.1); color: var(--primary); }
+.order-status.delivered { background-color: rgba(25,135,84,0.1); color: var(--success); }
+
+@media (max-width: 768px) {
+    .account-layout { grid-template-columns: 1fr; }
+    .order-item { flex-direction: column; gap: var(--space-md); align-items: flex-start; }
+}

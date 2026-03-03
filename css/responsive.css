@@ -1,0 +1,90 @@
+/* ============================================
+   GLOWMOOD ABIDJAN — Responsive (Mobile/Tablette)
+   ============================================ */
+
+/* === Tablette (max 1024px) === */
+@media (max-width: 1024px) {
+    .header-search {
+        max-width: 360px;
+    }
+
+    .nav-categories-inner {
+        gap: var(--space-xs);
+    }
+
+    .grid-4 { grid-template-columns: repeat(3, 1fr); }
+    .grid-5 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* === Mobile Large (max 768px) === */
+@media (max-width: 768px) {
+    .header-search {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .header-actions .dark-mode-toggle,
+    .header-actions #notifBtn {
+        display: none;
+    }
+
+    .header-user-btn .user-btn-text {
+        display: none;
+    }
+
+    .header-user-btn {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border-radius: 50%;
+        justify-content: center;
+    }
+
+    .nav-categories {
+        top: 80px;
+    }
+
+    .main-content {
+        padding-top: 80px !important;
+    }
+
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-5 { grid-template-columns: repeat(2, 1fr); }
+
+    h1 { font-size: var(--fs-2xl); }
+    h2 { font-size: var(--fs-xl); }
+    h3 { font-size: var(--fs-lg); }
+
+    .section {
+        padding: var(--space-2xl) 0;
+    }
+
+    .container {
+        padding: 0 var(--space-md);
+    }
+}
+
+/* === Mobile Small (max 480px) === */
+@media (max-width: 480px) {
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: 1fr; }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: var(--fs-xs);
+    }
+
+    .btn-lg {
+        padding: 12px 28px;
+        font-size: var(--fs-sm);
+    }
+}

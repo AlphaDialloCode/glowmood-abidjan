@@ -1,0 +1,249 @@
+<!-- ============================================
+     GLOWMOOD ABIDJAN — Header Component
+     ============================================ -->
+
+<!-- Header Principal -->
+<header class="header" id="header">
+    <div class="header-inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="header-logo">
+            <img src="assets/images/logo.png" alt="Glowmood Abidjan" onerror="this.style.display='none'">
+            <span class="header-logo-text">Glow<span>mood</span></span>
+        </a>
+
+        <!-- Barre de Recherche -->
+        <div class="header-search" id="headerSearch">
+            <div class="header-search-form">
+                <input 
+                    type="text" 
+                    class="header-search-input" 
+                    id="searchInput"
+                    placeholder="Rechercher un smartphone, accessoire..."
+                    autocomplete="off"
+                >
+                <button class="header-search-btn" id="searchBtn" aria-label="Rechercher">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+            <!-- Résultats de recherche -->
+            <div class="search-results" id="searchResults"></div>
+        </div>
+
+        <!-- Actions Header -->
+        <div class="header-actions">
+
+            <!-- Dark Mode Toggle -->
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Changer le thème">
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+
+            <!-- Notifications -->
+            <button class="header-action-btn" id="notifBtn" aria-label="Notifications">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="badge-count hidden" id="notifCount">0</span>
+            </button>
+
+            <!-- Wishlist / Favoris -->
+            <a href="pages/wishlist.html" class="header-action-btn" aria-label="Mes favoris">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span class="badge-count hidden" id="wishlistCount">0</span>
+            </a>
+
+            <!-- Panier -->
+            <a href="pages/panier.html" class="header-action-btn" aria-label="Mon panier">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span class="badge-count hidden" id="cartCount">0</span>
+            </a>
+
+            <!-- Compte Utilisateur -->
+            <div class="relative">
+                <button class="header-user-btn" id="userBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span class="user-btn-text">Connexion</span>
+                </button>
+
+                <!-- Dropdown Utilisateur -->
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-dropdown-header" id="userDropdownHeader" style="display: none;">
+                        <div class="user-dropdown-name" id="userDropdownName"></div>
+                        <div class="user-dropdown-email" id="userDropdownEmail"></div>
+                    </div>
+                    <a href="pages/mon-compte.html" class="user-dropdown-link" id="linkMonCompte" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Mon Compte
+                    </a>
+                    <a href="pages/wishlist.html" class="user-dropdown-link" id="linkWishlist" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        Mes Favoris
+                    </a>
+                    <a href="pages/connexion.html" class="user-dropdown-link" id="linkConnexion">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                            <polyline points="10 17 15 12 10 7"></polyline>
+                            <line x1="15" y1="12" x2="3" y2="12"></line>
+                        </svg>
+                        Se Connecter
+                    </a>
+                    <a href="pages/inscription.html" class="user-dropdown-link" id="linkInscription">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <line x1="20" y1="8" x2="20" y2="14"></line>
+                            <line x1="23" y1="11" x2="17" y2="11"></line>
+                        </svg>
+                        Créer un Compte
+                    </a>
+                    <a href="#" class="user-dropdown-link logout" id="linkDeconnexion" style="display: none;" onclick="deconnexion()">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Déconnexion
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hamburger Menu (Mobile) -->
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<!-- Navigation Catégories -->
+<nav class="nav-categories" id="navCategories">
+    <div class="nav-categories-inner">
+        <a href="pages/catalogue.html" class="nav-cat-link active">
+            <span class="cat-icon">🏠</span> Tous les Produits
+        </a>
+        <a href="pages/catalogue.html?cat=smartphones" class="nav-cat-link">
+            <span class="cat-icon">📱</span> Smartphones
+        </a>
+        <a href="pages/catalogue.html?cat=coques" class="nav-cat-link">
+            <span class="cat-icon">🛡️</span> Coques & Étuis
+        </a>
+        <a href="pages/catalogue.html?cat=chargeurs" class="nav-cat-link">
+            <span class="cat-icon">🔌</span> Chargeurs & Câbles
+        </a>
+        <a href="pages/catalogue.html?cat=ecouteurs" class="nav-cat-link">
+            <span class="cat-icon">🎧</span> Écouteurs & Casques
+        </a>
+        <a href="pages/catalogue.html?cat=montres" class="nav-cat-link">
+            <span class="cat-icon">⌚</span> Montres Connectées
+        </a>
+        <a href="pages/catalogue.html?cat=supports" class="nav-cat-link">
+            <span class="cat-icon">📐</span> Supports & Trépieds
+        </a>
+        <a href="pages/catalogue.html?cat=batteries" class="nav-cat-link">
+            <span class="cat-icon">🔋</span> Batteries Externes
+        </a>
+    </div>
+</nav>
+
+<!-- Menu Mobile -->
+<div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-search">
+        <div class="header-search-form">
+            <input 
+                type="text" 
+                class="header-search-input" 
+                id="mobileSearchInput"
+                placeholder="Rechercher..."
+                autocomplete="off"
+            >
+            <button class="header-search-btn" aria-label="Rechercher">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <nav class="mobile-menu-nav">
+        <a href="index.html" class="mobile-menu-link">
+            <span class="link-icon">🏠</span> Accueil
+        </a>
+        <a href="pages/catalogue.html" class="mobile-menu-link">
+            <span class="link-icon">🛍️</span> Tous les Produits
+        </a>
+        <div class="mobile-menu-divider"></div>
+        <a href="pages/catalogue.html?cat=smartphones" class="mobile-menu-link">
+            <span class="link-icon">📱</span> Smartphones
+        </a>
+        <a href="pages/catalogue.html?cat=coques" class="mobile-menu-link">
+            <span class="link-icon">🛡️</span> Coques & Étuis
+        </a>
+        <a href="pages/catalogue.html?cat=chargeurs" class="mobile-menu-link">
+            <span class="link-icon">🔌</span> Chargeurs & Câbles
+        </a>
+        <a href="pages/catalogue.html?cat=ecouteurs" class="mobile-menu-link">
+            <span class="link-icon">🎧</span> Écouteurs & Casques
+        </a>
+        <a href="pages/catalogue.html?cat=montres" class="mobile-menu-link">
+            <span class="link-icon">⌚</span> Montres Connectées
+        </a>
+        <a href="pages/catalogue.html?cat=supports" class="mobile-menu-link">
+            <span class="link-icon">📐</span> Supports & Trépieds
+        </a>
+        <a href="pages/catalogue.html?cat=batteries" class="mobile-menu-link">
+            <span class="link-icon">🔋</span> Batteries Externes
+        </a>
+        <div class="mobile-menu-divider"></div>
+        <a href="pages/comparateur.html" class="mobile-menu-link">
+            <span class="link-icon">⚖️</span> Comparateur
+        </a>
+        <a href="pages/contact.html" class="mobile-menu-link">
+            <span class="link-icon">📞</span> Contact
+        </a>
+        <a href="pages/a-propos.html" class="mobile-menu-link">
+            <span class="link-icon">ℹ️</span> À Propos
+        </a>
+        <a href="pages/faq.html" class="mobile-menu-link">
+            <span class="link-icon">❓</span> FAQ
+        </a>
+    </nav>
+
+    <div class="mobile-menu-actions">
+        <a href="pages/connexion.html" class="btn btn-primary" style="width: 100%;">Se Connecter</a>
+        <a href="pages/inscription.html" class="btn btn-outline" style="width: 100%;">Créer un Compte</a>
+    </div>
+</div>

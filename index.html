@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Glowmood Abidjan — Votre boutique en ligne de smartphones et accessoires. iPhone, Samsung, Google Pixel aux meilleurs prix à Abidjan.">
+    <title>Glowmood Abidjan — Smartphones & Accessoires</title>
+
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/accueil.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <!-- ============================================
+         HEADER
+         ============================================ -->
+    <!-- Header Principal -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="index.html" class="header-logo">
+                <img src="assets/images/logo.png" alt="Glowmood Abidjan" onerror="this.style.display='none'">
+                <span class="header-logo-text">Glow<span>mood</span></span>
+            </a>
+
+            <div class="header-search" id="headerSearch">
+                <div class="header-search-form">
+                    <input type="text" class="header-search-input" id="searchInput" placeholder="Rechercher un smartphone, accessoire..." autocomplete="off">
+                    <button class="header-search-btn" id="searchBtn" aria-label="Rechercher">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                </div>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+
+            <div class="header-actions">
+                <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Changer le thème">
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+
+                <button class="header-action-btn" id="notifBtn" aria-label="Notifications">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    <span class="badge-count hidden" id="notifCount">0</span>
+                </button>
+
+                <a href="pages/wishlist.html" class="header-action-btn" aria-label="Mes favoris">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="badge-count hidden" id="wishlistCount">0</span>
+                </a>
+
+                <a href="pages/panier.html" class="header-action-btn" aria-label="Mon panier">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="badge-count hidden" id="cartCount">0</span>
+                </a>
+
+                <div class="relative">
+                    <button class="header-user-btn" id="userBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <span class="user-btn-text">Connexion</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header" id="userDropdownHeader" style="display: none;">
+                            <div class="user-dropdown-name" id="userDropdownName"></div>
+                            <div class="user-dropdown-email" id="userDropdownEmail"></div>
+                        </div>
+                        <a href="pages/mon-compte.html" class="user-dropdown-link" id="linkMonCompte" style="display: none;">Mon Compte</a>
+                        <a href="pages/wishlist.html" class="user-dropdown-link" id="linkWishlist" style="display: none;">Mes Favoris</a>
+                        <a href="pages/connexion.html" class="user-dropdown-link" id="linkConnexion">Se Connecter</a>
+                        <a href="pages/inscription.html" class="user-dropdown-link" id="linkInscription">Créer un Compte</a>
+                        <a href="#" class="user-dropdown-link logout" id="linkDeconnexion" style="display: none;" onclick="deconnexion()">Déconnexion</a>
+                    </div>
+                </div>
+            </div>
+
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation Catégories -->
+    <nav class="nav-categories" id="navCategories">
+        <div class="nav-categories-inner">
+            <a href="pages/catalogue.html" class="nav-cat-link active"><span class="cat-icon">🏠</span> Tous</a>
+            <a href="pages/catalogue.html?cat=smartphones" class="nav-cat-link"><span class="cat-icon">📱</span> Smartphones</a>
+            <a href="pages/catalogue.html?cat=coques" class="nav-cat-link"><span class="cat-icon">🛡️</span> Coques</a>
+            <a href="pages/catalogue.html?cat=chargeurs" class="nav-cat-link"><span class="cat-icon">🔌</span> Chargeurs</a>
+            <a href="pages/catalogue.html?cat=ecouteurs" class="nav-cat-link"><span class="cat-icon">🎧</span> Écouteurs</a>
+            <a href="pages/catalogue.html?cat=montres" class="nav-cat-link"><span class="cat-icon">⌚</span> Montres</a>
+            <a href="pages/catalogue.html?cat=supports" class="nav-cat-link"><span class="cat-icon">📐</span> Supports</a>
+            <a href="pages/catalogue.html?cat=batteries" class="nav-cat-link"><span class="cat-icon">🔋</span> Batteries</a>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         CONTENU PRINCIPAL
+         ============================================ -->
+    <main class="main-content" style="padding-top: 128px;">
+
+        <!-- === HERO SLIDER === -->
+        <section class="hero" id="heroSlider">
+            <div class="hero-slider">
+                <!-- Slide 1 -->
+                <div class="hero-slide active">
+                    <img class="hero-slide-bg" src="assets/images/banner/slide-iphone.svg" alt="iPhone 16 Pro Max" onerror="this.style.background='linear-gradient(135deg, #0a1628, #1a2d50)'">
+                    <div class="hero-slide-content">
+                        <span class="hero-badge">🔥 Nouveauté 2025</span>
+                        <h1 class="hero-title">iPhone 16 <span>Pro Max</span></h1>
+                        <p class="hero-description">Découvrez le nouveau iPhone 16 Pro Max avec sa puce A18 Pro et son appareil photo révolutionnaire. Disponible chez Glowmood Abidjan.</p>
+                        <div class="hero-actions">
+                            <a href="pages/produit.html?id=iphone-16-pro-max" class="hero-btn-primary">Découvrir →</a>
+                            <a href="pages/catalogue.html?cat=smartphones" class="hero-btn-secondary">Tous les smartphones</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="hero-slide">
+                    <img class="hero-slide-bg" src="assets/images/banner/slide-samsung.svg" alt="Galaxy S25 Ultra" onerror="this.style.background='linear-gradient(135deg, #1a0a2e, #2d1b50)'">
+                    <div class="hero-slide-content">
+                        <span class="hero-badge">⭐ Best-seller</span>
+                        <h1 class="hero-title">Galaxy S25 <span>Ultra</span></h1>
+                        <p class="hero-description">Le Galaxy S25 Ultra avec S Pen, IA Galaxy et caméra 200MP. La puissance Samsung à son apogée.</p>
+                        <div class="hero-actions">
+                            <a href="pages/produit.html?id=galaxy-s25-ultra" class="hero-btn-primary">Découvrir →</a>
+                            <a href="pages/catalogue.html?marque=samsung" class="hero-btn-secondary">Voir Samsung</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="hero-slide">
+                    <img class="hero-slide-bg" src="assets/images/banner/slide-pixel.svg" alt="Pixel 9 Pro XL" onerror="this.style.background='linear-gradient(135deg, #0a2818, #1b503a)'">
+                    <div class="hero-slide-content">
+                        <span class="hero-badge">📸 Photo Expert</span>
+                        <h1 class="hero-title">Pixel 9 <span>Pro XL</span></h1>
+                        <p class="hero-description">Le meilleur appareil photo sur un smartphone. IA Google Gemini intégrée et 7 ans de mises à jour.</p>
+                        <div class="hero-actions">
+                            <a href="pages/produit.html?id=pixel-9-pro-xl" class="hero-btn-primary">Découvrir →</a>
+                            <a href="pages/catalogue.html?marque=google" class="hero-btn-secondary">Voir Google</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="hero-slide">
+                    <img class="hero-slide-bg" src="assets/images/banner/slide-accessoires.svg" alt="Accessoires" onerror="this.style.background='linear-gradient(135deg, #28140a, #50301b)'">
+                    <div class="hero-slide-content">
+                        <span class="hero-badge">🎉 Offre Spéciale</span>
+                        <h1 class="hero-title">Jusqu'à <span>-20%</span> sur les accessoires</h1>
+                        <p class="hero-description">Coques, chargeurs, écouteurs, montres connectées... Profitez de nos promotions sur tous les accessoires !</p>
+                        <div class="hero-actions">
+                            <a href="pages/catalogue.html?promo=true" class="hero-btn-primary">Voir les promos →</a>
+                            <a href="pages/catalogue.html" class="hero-btn-secondary">Tout le catalogue</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contrôles Slider -->
+            <div class="hero-controls">
+                <button class="hero-arrow" id="heroPrev" aria-label="Slide précédent">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <div class="hero-dots">
+                    <button class="hero-dot active" aria-label="Slide 1"></button>
+                    <button class="hero-dot" aria-label="Slide 2"></button>
+                    <button class="hero-dot" aria-label="Slide 3"></button>
+                    <button class="hero-dot" aria-label="Slide 4"></button>
+                </div>
+                <button class="hero-arrow" id="heroNext" aria-label="Slide suivant">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- === AVANTAGES === -->
+        <section class="advantages">
+            <div class="advantages-grid">
+                <div class="advantage-item">
+                    <div class="advantage-icon">🚚</div>
+                    <div class="advantage-text">
+                        <h4>Livraison Rapide</h4>
+                        <p>Livraison dans tout Abidjan sous 24-48h</p>
+                    </div>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">✅</div>
+                    <div class="advantage-text">
+                        <h4>Produits Authentiques</h4>
+                        <p>100% originaux avec garantie constructeur</p>
+                    </div>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">💳</div>
+                    <div class="advantage-text">
+                        <h4>Paiement Sécurisé</h4>
+                        <p>Mobile Money, Visa, Virement bancaire</p>
+                    </div>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">🎧</div>
+                    <div class="advantage-text">
+                        <h4>Support Client</h4>
+                        <p>Disponible 7j/7 via WhatsApp</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === CATÉGORIES === -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Nos Catégories</h2>
+                <p class="section-subtitle">Trouvez exactement ce qu'il vous faut</p>
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- === PRODUITS VEDETTES === -->
+        <section class="section" style="background-color: var(--bg-secondary);">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Produits Vedettes ⭐</h2>
+                    <a href="pages/catalogue.html" class="section-link">
+                        Voir tout
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </a>
+                </div>
+                <div class="products-grid" id="produitsVedettes">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- === BANNIÈRE PROMO === -->
+        <section class="section">
+            <div class="container">
+                <div class="promo-banner">
+                    <div class="promo-content">
+                        <span class="promo-tag">🎁 Offre Limitée</span>
+                        <h2 class="promo-title">Code BIENVENUE10</h2>
+                        <p class="promo-text">Bénéficiez de 10% de réduction sur votre première commande. Valable sur tout le catalogue Glowmood !</p>
+                        <a href="pages/catalogue.html" class="promo-btn">Profiter de l'offre →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === NOUVEAUTÉS === -->
+        <section class="section" style="background-color: var(--bg-secondary);">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Nouveautés 🆕</h2>
+                    <a href="pages/catalogue.html?nouveau=true" class="section-link">
+                        Voir tout
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </a>
+                </div>
+                <div class="products-grid" id="produitsNouveaux">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- === PROMOTIONS === -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Promotions 🔥</h2>
+                    <a href="pages/catalogue.html?promo=true" class="section-link">
+                        Voir tout
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </a>
+                </div>
+                <div class="products-grid" id="produitsPromo">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- === MARQUES === -->
+        <section class="section brands-section">
+            <div class="container">
+                <h2 class="section-title">Nos Marques</h2>
+                <p class="section-subtitle">Les plus grandes marques de smartphones disponibles chez Glowmood</p>
+                <div class="brands-grid">
+                    <a href="pages/catalogue.html?marque=apple" class="brand-item">
+                        <div style="font-size: 2.5rem;">🍎</div>
+                        <span class="brand-name">Apple</span>
+                    </a>
+                    <a href="pages/catalogue.html?marque=samsung" class="brand-item">
+                        <div style="font-size: 2.5rem;">📱</div>
+                        <span class="brand-name">Samsung</span>
+                    </a>
+                    <a href="pages/catalogue.html?marque=google" class="brand-item">
+                        <div style="font-size: 2.5rem;">🔍</div>
+                        <span class="brand-name">Google Pixel</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- === RÉCEMMENT CONSULTÉS === -->
+        <section class="section" id="recentlyViewedSection" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Récemment Consultés 👀</h2>
+                </div>
+                <div class="recently-viewed-grid" id="recentlyViewed">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-about">
+                <a href="index.html" class="footer-logo">
+                    <img src="assets/images/logo.png" alt="Glowmood Abidjan" onerror="this.style.display='none'">
+                    <span class="footer-logo-text">Glow<span>mood</span></span>
+                </a>
+                <p class="footer-about-text">Votre boutique de référence à Abidjan pour les smartphones et accessoires de qualité. Apple, Samsung, Google Pixel — découvrez les dernières nouveautés à des prix compétitifs.</p>
+                <div class="footer-social">
+                    <a href="https://facebook.com/" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                    </a>
+                    <a href="https://instagram.com/" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="https://tiktok.com/" target="_blank" rel="noopener" class="footer-social-link" aria-label="TikTok">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V13a8.28 8.28 0 005.58 2.17V11.7a4.83 4.83 0 01-3.77-1.24V6.69z"/></svg>
+                    </a>
+                    <a href="https://x.com/" target="_blank" rel="noopener" class="footer-social-link" aria-label="X">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-col-title">Boutique</h4>
+                <div class="footer-links">
+                    <a href="pages/catalogue.html?cat=smartphones" class="footer-link">Smartphones</a>
+                    <a href="pages/catalogue.html?cat=coques" class="footer-link">Coques &amp; Étuis</a>
+                    <a href="pages/catalogue.html?cat=chargeurs" class="footer-link">Chargeurs &amp; Câbles</a>
+                    <a href="pages/catalogue.html?cat=ecouteurs" class="footer-link">Écouteurs &amp; Casques</a>
+                    <a href="pages/catalogue.html?cat=montres" class="footer-link">Montres Connectées</a>
+                    <a href="pages/catalogue.html?cat=batteries" class="footer-link">Batteries Externes</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-col-title">Informations</h4>
+                <div class="footer-links">
+                    <a href="pages/a-propos.html" class="footer-link">À Propos</a>
+                    <a href="pages/contact.html" class="footer-link">Contact</a>
+                    <a href="pages/faq.html" class="footer-link">FAQ</a>
+                    <a href="pages/mentions-legales.html" class="footer-link">Mentions Légales</a>
+                    <a href="pages/politique-confidentialite.html" class="footer-link">Confidentialité</a>
+                    <a href="pages/cgv.html" class="footer-link">CGV</a>
+                </div>
+            </div>
+            <div class="footer-newsletter">
+                <h4 class="footer-col-title">Contactez-nous</h4>
+                <div class="footer-contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span>Cocody, Abidjan — Côte d'Ivoire</span>
+                </div>
+                <div class="footer-contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"></path></svg>
+                    <a href="tel:+2250700000000">+225 07 00 00 00 00</a>
+                </div>
+                <div class="footer-contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <a href="mailto:contact@glowmood.ci">contact@glowmood.ci</a>
+                </div>
+                <h4 class="footer-col-title" style="margin-top: var(--space-md);">Newsletter</h4>
+                <form class="footer-newsletter-form" id="newsletterForm" onsubmit="return false;">
+                    <input type="email" class="footer-newsletter-input" id="newsletterEmail" placeholder="Votre email" required>
+                    <button type="submit" class="footer-newsletter-btn" id="newsletterBtn">S'abonner</button>
+                </form>
+                <div class="footer-newsletter-success" id="newsletterSuccess">✅ Merci ! Vous êtes inscrit.</div>
+                <div class="footer-payments">
+                    <span class="footer-payments-title">Moyens de paiement</span>
+                    <div class="footer-payments-icons">
+                        <span class="footer-payment-icon">💳 Visa</span>
+                        <span class="footer-payment-icon">📱 Mobile Money</span>
+                        <span class="footer-payment-icon">🏦 Virement</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copyright">© 2025 <a href="index.html">Glowmood Abidjan</a>. Tous droits réservés.</p>
+            <div class="footer-bottom-links">
+                <a href="pages/mentions-legales.html" class="footer-bottom-link">Mentions Légales</a>
+                <a href="pages/politique-confidentialite.html" class="footer-bottom-link">Confidentialité</a>
+                <a href="pages/cgv.html" class="footer-bottom-link">CGV</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bouton WhatsApp -->
+    <a href="https://wa.me/2250700000000?text=Bonjour%20Glowmood%20!%20Je%20souhaite%20avoir%20des%20informations." target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="whatsapp-tooltip">Discuter sur WhatsApp</span>
+    </a>
+
+    <!-- Bouton Retour en haut -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+</div>
+
+<!-- ============================================
+     SCRIPTS
+     ============================================ -->
+<script src="js/data.js"></script>
+<script src="js/header.js"></script>
+<script src="js/slider.js"></script>
+<script src="js/dark-mode.js"></script>
+<script>
+    // ============================================
+    // PAGE D'ACCUEIL — Script Principal
+    // ============================================
+
+    document.addEventListener('DOMContentLoaded', function() {
+
+        // === Générer les catégories ===
+        const categoriesGrid = document.getElementById('categoriesGrid');
+        if (categoriesGrid) {
+            const counts = {};
+            PRODUITS.forEach(function(p) {
+                counts[p.categorie] = (counts[p.categorie] || 0) + 1;
+            });
+
+            let html = '';
+            CATEGORIES.forEach(function(cat) {
+                html += `
+                    <a href="pages/catalogue.html?cat=${cat.id}" class="category-card">
+                        <span class="category-icon">${cat.icon}</span>
+                        <span class="category-name">${cat.name}</span>
+                        <span class="category-count">${counts[cat.id] || 0} produits</span>
+                    </a>
+                `;
+            });
+            categoriesGrid.innerHTML = html;
+        }
+
+        // === Fonction pour générer une carte produit ===
+        function genererCarteProduit(produit) {
+            const reduction = calculerReduction(produit.prix, produit.ancienPrix);
+            const note = getNoteMoyenne(produit);
+            const etoiles = genererEtoiles(note);
+
+            return `
+                <div class="card">
+                    <a href="pages/produit.html?id=${produit.id}">
+                        <div style="position: relative; overflow: hidden;">
+                            <img src="${produit.images[0]}" alt="${produit.nom}" class="card-img"
+                                 onerror="this.src='https://placehold.co/300x300/e9ecef/6c757d?text=📱+${encodeURIComponent(produit.nom)}'">
+                            ${reduction > 0 ? `<span class="badge badge-danger" style="position: absolute; top: 12px; left: 12px;">-${reduction}%</span>` : ''}
+                            ${produit.nouveau ? `<span class="badge badge-primary" style="position: absolute; top: 12px; right: 12px;">Nouveau</span>` : ''}
+                        </div>
+                    </a>
+                    <div class="card-body">
+                        <span class="card-brand">${MARQUES.find(m => m.id === produit.marque)?.name || ''}</span>
+                        <a href="pages/produit.html?id=${produit.id}" style="text-decoration: none;">
+                            <h3 class="card-title">${produit.nom}</h3>
+                        </a>
+                        <div class="card-rating">
+                            ${etoiles}
+                            <span class="count">(${produit.avis.length})</span>
+                        </div>
+                        <div class="flex items-center gap-sm">
+                            <span class="card-price">${formatPrix(produit.prix)}</span>
+                            ${produit.ancienPrix ? `<span class="card-old-price">${formatPrix(produit.ancienPrix)}</span>` : ''}
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary btn-sm" onclick="ajouterAuPanier('${produit.id}')">
+                                🛒 Ajouter
+                            </button>
+                            <button class="btn-icon btn-secondary" onclick="toggleWishlist('${produit.id}')" aria-label="Ajouter aux favoris">
+                                ♡
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // === Afficher les produits vedettes ===
+        const vedettesGrid = document.getElementById('produitsVedettes');
+        if (vedettesGrid) {
+            const vedettes = getProduitsVedettes().slice(0, 4);
+            vedettesGrid.innerHTML = vedettes.map(genererCarteProduit).join('');
+        }
+
+        // === Afficher les nouveautés ===
+        const nouveauxGrid = document.getElementById('produitsNouveaux');
+        if (nouveauxGrid) {
+            const nouveaux = getProduitsNouveaux().slice(0, 4);
+            nouveauxGrid.innerHTML = nouveaux.map(genererCarteProduit).join('');
+        }
+
+        // === Afficher les promotions ===
+        const promoGrid = document.getElementById('produitsPromo');
+        if (promoGrid) {
+            const promos = getProduitsPromo().slice(0, 4);
+            promoGrid.innerHTML = promos.map(genererCarteProduit).join('');
+        }
+
+        // === Afficher les produits récemment consultés ===
+        const recentSection = document.getElementById('recentlyViewedSection');
+        const recentGrid = document.getElementById('recentlyViewed');
+        if (recentSection && recentGrid) {
+            const recentIds = JSON.parse(localStorage.getItem('glowmood_recent') || '[]');
+            if (recentIds.length > 0) {
+                const recentProducts = recentIds.map(getProduitById).filter(Boolean).slice(0, 6);
+                if (recentProducts.length > 0) {
+                    recentSection.style.display = 'block';
+                    recentGrid.innerHTML = recentProducts.map(genererCarteProduit).join('');
+                }
+            }
+        }
+
+        // === Newsletter ===
+        const newsletterBtn = document.getElementById('newsletterBtn');
+        if (newsletterBtn) {
+            newsletterBtn.addEventListener('click', function() {
+                const email = document.getElementById('newsletterEmail').value.trim();
+                if (email && email.includes('@')) {
+                    const newsletters = JSON.parse(localStorage.getItem('glowmood_newsletters') || '[]');
+                    if (!newsletters.includes(email)) {
+                        newsletters.push(email);
+                        localStorage.setItem('glowmood_newsletters', JSON.stringify(newsletters));
+                    }
+                    document.getElementById('newsletterForm').style.display = 'none';
+                    document.getElementById('newsletterSuccess').classList.add('active');
+                }
+            });
+        }
+
+        // === Bouton retour en haut ===
+        const backToTop = document.getElementById('backToTop');
+        if (backToTop) {
+            window.addEventListener('scroll', function() {
+                backToTop.classList.toggle('visible', window.pageYOffset > 400);
+            });
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+    });
+
+    // === Fonctions globales ===
+
+    // Ajouter au panier
+    function ajouterAuPanier(produitId) {
+        const panier = JSON.parse(localStorage.getItem('glowmood_cart') || '[]');
+        const existant = panier.find(item => item.id === produitId);
+
+        if (existant) {
+            existant.quantite++;
+        } else {
+            panier.push({ id: produitId, quantite: 1 });
+        }
+
+        localStorage.setItem('glowmood_cart', JSON.stringify(panier));
+
+        // Mettre à jour le badge
+        if (window.mettreAJourBadges) window.mettreAJourBadges();
+
+        // Animation du badge
+        const cartCount = document.getElementById('cartCount');
+        if (cartCount) {
+            cartCount.classList.remove('animate');
+            void cartCount.offsetWidth;
+            cartCount.classList.add('animate');
+        }
+
+        // Notification
+        showToast('Produit ajouté au panier ! 🛒');
+    }
+
+    // Toggle Wishlist
+    function toggleWishlist(produitId) {
+        let wishlist = JSON.parse(localStorage.getItem('glowmood_wishlist') || '[]');
+
+        if (wishlist.includes(produitId)) {
+            wishlist = wishlist.filter(id => id !== produitId);
+            showToast('Retiré des favoris');
+        } else {
+            wishlist.push(produitId);
+            showToast('Ajouté aux favoris ! ❤️');
+        }
+
+        localStorage.setItem('glowmood_wishlist', JSON.stringify(wishlist));
+        if (window.mettreAJourBadges) window.mettreAJourBadges();
+    }
+
+    // Toast notification
+    function showToast(message) {
+        const existing = document.querySelector('.toast-notification');
+        if (existing) existing.remove();
+
+        const toast = document.createElement('div');
+        toast.className = 'toast-notification';
+        toast.textContent = message;
+        toast.style.cssText = `
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--text-primary);
+            color: var(--bg-primary);
+            padding: 12px 24px;
+            border-radius: var(--border-radius-xl);
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 9999;
+            animation: fadeInUp 300ms ease forwards;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        `;
+        document.body.appendChild(toast);
+
+        setTimeout(function() {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 300ms ease';
+            setTimeout(function() { toast.remove(); }, 300);
+        }, 2500);
+    }
+</script>
+
+</body>
+</html>

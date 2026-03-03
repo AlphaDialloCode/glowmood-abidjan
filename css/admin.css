@@ -1,0 +1,88 @@
+/* ============================================
+   GLOWMOOD ABIDJAN — Admin Dashboard
+   ============================================ */
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: var(--space-xl);
+    min-height: 80vh;
+}
+
+.admin-sidebar {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: var(--space-md) 0;
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.admin-nav-link:hover { background-color: var(--bg-secondary); color: var(--text-primary); }
+.admin-nav-link.active { background-color: var(--primary-ultra-light); color: var(--primary); font-weight: var(--fw-semibold); }
+
+.admin-content {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: var(--space-xl);
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+    margin-bottom: var(--space-2xl);
+}
+
+.admin-stat-card {
+    padding: var(--space-lg);
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.admin-stat-number {
+    font-family: var(--font-heading);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-extrabold);
+    color: var(--primary);
+}
+
+.admin-stat-label {
+    font-size: var(--fs-xs);
+    color: var(--text-secondary);
+    margin-top: var(--space-xs);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th, .admin-table td {
+    padding: var(--space-md);
+    text-align: left;
+    font-size: var(--fs-sm);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.admin-table th {
+    font-weight: var(--fw-bold);
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+}
+
+@media (max-width: 768px) {
+    .admin-layout { grid-template-columns: 1fr; }
+    .admin-stats { grid-template-columns: repeat(2, 1fr); }
+}
