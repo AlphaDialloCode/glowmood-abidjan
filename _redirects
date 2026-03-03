@@ -1,0 +1,22 @@
+# Netlify Redirects - Glowmood Abidjan
+# Redirige les URLs sans .html vers les bonnes pages
+
+/pages/catalogue      /pages/catalogue.html      200
+/pages/produit        /pages/produit.html        200
+/pages/panier         /pages/panier.html         200
+/pages/checkout       /pages/checkout.html       200
+/pages/connexion      /pages/connexion.html      200
+/pages/inscription    /pages/inscription.html    200
+/pages/mon-compte     /pages/mon-compte.html     200
+/pages/wishlist       /pages/wishlist.html       200
+/pages/comparateur    /pages/comparateur.html    200
+/pages/contact        /pages/contact.html        200
+/pages/a-propos       /pages/a-propos.html       200
+/pages/faq            /pages/faq.html            200
+/pages/mentions-legales         /pages/mentions-legales.html        200
+/pages/politique-confidentialite /pages/politique-confidentialite.html 200
+/pages/cgv            /pages/cgv.html            200
+/pages/admin/dashboard          /pages/admin/dashboard.html         200
+/pages/admin/admin-produits     /pages/admin/admin-produits.html    200
+/pages/admin/admin-commandes    /pages/admin/admin-commandes.html   200
+/pages/admin/admin-clients      /pages/admin/admin-clients.html     200

@@ -1,23 +1,35 @@
 /* ============================================
-   GLOWMOOD ABIDJAN — Mon Compte
+   GLOWMOOD ABIDJAN — Mon Compte (Firebase)
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', function() {
-    var user = JSON.parse(localStorage.getItem('glowmood_user') || 'null');
+    // Attendre que Firebase detecte l'utilisateur
+    auth.onAuthStateChanged(function(user) {
+        if (!user) {
+            window.location.href = 'connexion.html';
+            return;
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        var tab = params.get('tab') || 'profil';
+
+        // Charger les infos utilisateur depuis Firestore
+        firebaseGetUtilisateur(user.uid).then(function(userData) {
+            if (!userData) {
+                window.location.href = 'connexion.html';
+                return;
+            }
+            afficherCompte(userData, user.uid, tab);
+        });
+    });
+});
+
+function afficherCompte(userData, uid, tab) {
     var container = document.getElementById('accountContent');
 
-    if (!user) {
-        window.location.href = 'connexion.html';
-        return;
-    }
-
-    var params = new URLSearchParams(window.location.search);
-    var tab = params.get('tab') || 'profil';
-
-    // Sidebar
     var sidebarHtml = '<div class="account-sidebar">' +
-        '<div class="account-sidebar-header"><div class="account-sidebar-name">' + user.prenom + ' ' + user.nom + '</div>' +
-        '<div class="account-sidebar-email">' + user.email + '</div></div>' +
+        '<div class="account-sidebar-header"><div class="account-sidebar-name">' + userData.prenom + ' ' + userData.nom + '</div>' +
+        '<div class="account-sidebar-email">' + userData.email + '</div></div>' +
         '<nav class="account-nav">' +
         '<a href="mon-compte.html?tab=profil" class="account-nav-link' + (tab === 'profil' ? ' active' : '') + '">👤 Mon Profil</a>' +
         '<a href="mon-compte.html?tab=commandes" class="account-nav-link' + (tab === 'commandes' ? ' active' : '') + '">📦 Mes Commandes</a>' +
@@ -30,47 +42,72 @@ document.addEventListener('DOMContentLoaded', function() {
     if (tab === 'profil') {
         contentHtml = '<div class="account-content"><h2 class="account-content-title">Mon Profil</h2>' +
             '<div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);">' +
-            '<div class="form-group"><label class="form-label">Prenom</label><input type="text" class="form-input" id="editPrenom" value="' + (user.prenom || '') + '"></div>' +
-            '<div class="form-group"><label class="form-label">Nom</label><input type="text" class="form-input" id="editNom" value="' + (user.nom || '') + '"></div></div>' +
-            '<div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" value="' + user.email + '" readonly style="opacity:0.6;"></div>' +
-            '<div class="form-group"><label class="form-label">Telephone</label><input type="tel" class="form-input" id="editTel" value="' + (user.telephone || '') + '"></div>' +
-            '<button class="btn btn-primary" onclick="sauvegarderProfil()" style="margin-top:var(--space-md);">Sauvegarder</button></div>';
+            '<div class="form-group"><label class="form-label">Prenom</label><input type="text" class="form-input" id="editPrenom" value="' + (userData.prenom || '') + '"></div>' +
+            '<div class="form-group"><label class="form-label">Nom</label><input type="text" class="form-input" id="editNom" value="' + (userData.nom || '') + '"></div></div>' +
+            '<div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" value="' + userData.email + '" readonly style="opacity:0.6;"></div>' +
+            '<div class="form-group"><label class="form-label">Telephone</label><input type="tel" class="form-input" id="editTel" value="' + (userData.telephone || '') + '"></div>' +
+            '<button class="btn btn-primary" id="saveProfileBtn" style="margin-top:var(--space-md);">Sauvegarder</button></div>';
     } else if (tab === 'commandes') {
-        var commandes = JSON.parse(localStorage.getItem('glowmood_orders') || '[]');
-        contentHtml = '<div class="account-content"><h2 class="account-content-title">Mes Commandes</h2>';
-        if (commandes.length === 0) {
-            contentHtml += '<p style="text-align:center;padding:var(--space-2xl);color:var(--text-muted);">Aucune commande pour le moment.</p>';
-        } else {
-            commandes.reverse().forEach(function(cmd) {
-                contentHtml += '<div class="order-item"><div class="order-info"><div class="order-number">' + cmd.numero + '</div>' +
-                    '<div class="order-date">' + cmd.date + ' — ' + cmd.articles.length + ' article(s)</div></div>' +
-                    '<div class="order-total">' + formatPrix(cmd.total) + '</div>' +
-                    '<span class="order-status pending">En attente</span></div>';
-            });
-        }
-        contentHtml += '</div>';
+        contentHtml = '<div class="account-content"><h2 class="account-content-title">Mes Commandes</h2>' +
+            '<div id="ordersList"><div style="text-align:center;padding:var(--space-xl);"><div class="loader" style="margin:0 auto;"></div><p style="margin-top:var(--space-md);color:var(--text-muted);">Chargement...</p></div></div></div>';
     }
 
     container.innerHTML = '<div class="account-layout">' + sidebarHtml + contentHtml + '</div>';
-});
 
-function sauvegarderProfil() {
-    var user = JSON.parse(localStorage.getItem('glowmood_user') || '{}');
-    user.prenom = document.getElementById('editPrenom').value.trim();
-    user.nom = document.getElementById('editNom').value.trim();
-    user.telephone = document.getElementById('editTel').value.trim();
-    localStorage.setItem('glowmood_user', JSON.stringify(user));
+    // Ajouter les evenements
+    if (tab === 'profil') {
+        document.getElementById('saveProfileBtn').addEventListener('click', function() {
+            var btn = this;
+            btn.textContent = 'Sauvegarde...';
+            btn.disabled = true;
 
-    var users = JSON.parse(localStorage.getItem('glowmood_users') || '[]');
-    var idx = users.findIndex(function(u) { return u.id === user.id; });
-    if (idx >= 0) { users[idx].prenom = user.prenom; users[idx].nom = user.nom; users[idx].telephone = user.telephone; localStorage.setItem('glowmood_users', JSON.stringify(users)); }
+            firebaseUpdateProfil(uid, {
+                prenom: document.getElementById('editPrenom').value.trim(),
+                nom: document.getElementById('editNom').value.trim(),
+                telephone: document.getElementById('editTel').value.trim()
+            }).then(function() {
+                btn.textContent = 'Sauvegarder';
+                btn.disabled = false;
+                // Mettre a jour le localStorage aussi
+                var session = JSON.parse(localStorage.getItem('glowmood_user') || '{}');
+                session.prenom = document.getElementById('editPrenom').value.trim();
+                session.nom = document.getElementById('editNom').value.trim();
+                session.telephone = document.getElementById('editTel').value.trim();
+                localStorage.setItem('glowmood_user', JSON.stringify(session));
+                showToast('Profil mis a jour ! ✅');
+            }).catch(function() {
+                btn.textContent = 'Sauvegarder';
+                btn.disabled = false;
+                showToast('Erreur lors de la sauvegarde');
+            });
+        });
+    }
 
-    showToast('Profil mis a jour ! ✅');
+    if (tab === 'commandes') {
+        firebaseGetCommandes(uid).then(function(commandes) {
+            var list = document.getElementById('ordersList');
+            if (commandes.length === 0) {
+                list.innerHTML = '<p style="text-align:center;padding:var(--space-2xl);color:var(--text-muted);">Aucune commande pour le moment.</p>';
+            } else {
+                var html = '';
+                commandes.forEach(function(cmd) {
+                    var date = cmd.createdAt ? cmd.createdAt.toDate().toLocaleDateString('fr-FR') : cmd.date || '';
+                    html += '<div class="order-item"><div class="order-info"><div class="order-number">' + cmd.numero + '</div>' +
+                        '<div class="order-date">' + date + ' — ' + (cmd.articles ? cmd.articles.length : 0) + ' article(s)</div></div>' +
+                        '<div class="order-total">' + formatPrix(cmd.total) + '</div>' +
+                        '<span class="order-status pending">' + (cmd.statut || 'En attente') + '</span></div>';
+                });
+                list.innerHTML = html;
+            }
+        });
+    }
 }
 
 function deconnexion() {
-    localStorage.removeItem('glowmood_user');
-    window.location.href = 'connexion.html';
+    firebaseDeconnexion().then(function() {
+        localStorage.removeItem('glowmood_user');
+        window.location.href = 'connexion.html';
+    });
 }
 
 function showToast(msg) {

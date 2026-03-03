@@ -45,6 +45,7 @@ function retirerFavori(id) {
     var w = JSON.parse(localStorage.getItem('glowmood_wishlist')||'[]');
     w = w.filter(function(x){return x!==id;});
     localStorage.setItem('glowmood_wishlist', JSON.stringify(w));
+    if (typeof firebaseSyncWishlist === 'function') firebaseSyncWishlist();
     if(window.mettreAJourBadges) window.mettreAJourBadges();
     afficherWishlist();
 }

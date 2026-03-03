@@ -14,6 +14,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function sauvegarderPanier(panier) {
         localStorage.setItem('glowmood_cart', JSON.stringify(panier));
         if (window.mettreAJourBadges) window.mettreAJourBadges();
+        // Sync avec Firebase si connecte
+        if (typeof firebaseSyncPanier === 'function') firebaseSyncPanier();
     }
 
     function afficherPanier() {

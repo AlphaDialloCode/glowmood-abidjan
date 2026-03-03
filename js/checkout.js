@@ -205,9 +205,15 @@ document.addEventListener('DOMContentLoaded', function () {
             statut: 'en_attente'
         };
 
+        // Sauvegarder aussi en local (backup)
         var commandes = JSON.parse(localStorage.getItem('glowmood_orders') || '[]');
         commandes.push(commande);
         localStorage.setItem('glowmood_orders', JSON.stringify(commandes));
+
+        // Sauvegarder dans Firebase
+        if (typeof firebaseSauvegarderCommande === 'function') {
+            firebaseSauvegarderCommande(commande);
+        }
 
         // Vider le panier
         localStorage.setItem('glowmood_cart', '[]');
